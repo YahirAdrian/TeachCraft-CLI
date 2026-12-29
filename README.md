@@ -42,11 +42,7 @@ bin/teachcraft --version
 bin/teachcraft list
 ```
 
-The examples below use the sample template in `template/input/`. Run them from the repository root, using the path to the CLI:
-
-```bash
-CLI=cli/bin/teachcraft
-```
+The examples below use the sample template in `template/input/`
 
 ## Quickstart: the three stages
 
@@ -55,7 +51,7 @@ CLI=cli/bin/teachcraft
 Find out what the template expects. The schema lists the text fields, the repeated groups, the lookup icons and the number of slides.
 
 ```bash
-$CLI inspect template/input/template.pptx \
+php bin/teachcraft inspect template/input/template.pptx \
     --metadata template/input/metadata.json \
     --out template/schema/schema.json
 ```
@@ -73,7 +69,7 @@ Open `template/schema/schema.json` to see the requirements. Warnings about the t
 This stage calls the AI provider. It needs `OPENAI_API_KEY` and a model, given by `--model` or `TEACHCRAFT_MODEL`. The lesson file describes the topic, level and teacher instructions.
 
 ```bash
-$CLI generate template/input/template.pptx \
+php bin/teachcraft generate template/input/template.pptx \
     --metadata template/input/metadata.json \
     --lesson template/input/lesson.json \
     --out template/result/generated.pptx \
@@ -90,7 +86,7 @@ Review the content file before you render it. You can edit it by hand.
 Bind a content file to the template. This stage makes no AI call, so it is fast, free, and repeatable.
 
 ```bash
-$CLI render template/input/template.pptx \
+php bin/teachcraft render template/input/template.pptx \
     --content template/content/content.json \
     --out template/result/generated.pptx
 ```
@@ -108,7 +104,7 @@ Open the `.pptx` in PowerPoint, LibreOffice or Google Slides. Export it to PDF f
 When you do not need the intermediate files, run all three stages in one command:
 
 ```bash
-$CLI generate template/input/template.pptx \
+php bin/teachcraft generate template/input/template.pptx \
     --metadata template/input/metadata.json \
     --lesson template/input/lesson.json \
     --out template/result/generated.pptx
@@ -119,7 +115,7 @@ $CLI generate template/input/template.pptx \
 If you already have a `content.json` (from an earlier run, or edited by hand), `generate` can skip the AI call and use it. No API key is needed:
 
 ```bash
-$CLI generate template/input/template.pptx \
+php bin/teachcraft generate template/input/template.pptx \
     --metadata template/input/metadata.json \
     --lesson template/input/lesson.json \
     --content template/content/content.json \
