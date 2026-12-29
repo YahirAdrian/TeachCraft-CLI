@@ -1,2 +1,7 @@
-/vendor/
+vendor/
+assets/icons/**
 .env
+
+template/content/**
+template/result/**
+template/schema/**

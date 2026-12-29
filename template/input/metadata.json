@@ -1,0 +1,12 @@
+{
+    "title": "Flashcards",
+    "description": "A set of flashcards with images and text vocabulary.",
+    "instructions": "Flashcards to practice vocabulary with text and images to show in class and memorize.",
+    "prompt_instructions": "Generate 16 different vocabulary text and images for flashcards about the requested topic. Vocabulary should be short and concise, easily represented by images, icons or emojis.",
+    "constraints": {
+		"elements_per_sheet": 8,
+		"total_elements": 16,
+		"repeat": false
+    }
+}
+
