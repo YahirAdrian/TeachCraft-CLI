@@ -1,10 +1,12 @@
 # TeachCraft Worksheet CLI
 
-`teachcraft` is the command-line front end of the TeachCraft Worksheet Engine. It turns a `.pptx` template and a lesson file into a finished worksheet in three stages:
+<center><img src="assets/CLI.svg" alt="TeachCraft CLI logo" width="128"/></center>
 
-1. **inspect**: read the template and describe the content it needs (`schema.json`).
-2. **generate**: ask the AI provider for content that fits that schema (`content.json`).
-3. **render**: bind the content to the template and write the worksheet (`.pptx`).
+**TeachCraft CLI** is the command-line front end of the TeachCraft Worksheet Engine. It turns a `.pptx` template and a lesson file into a finished worksheet in three stages:
+
+1. **Inspect**: read the template and describe the content it needs (`schema.json`).
+2. **Generate**: ask the AI provider for content that fits that schema (`content.json`).
+3. **Render**: bind the content to the template and write the worksheet (`.pptx`).
 
 You can run the stages one at a time, or run `generate` on its own, which performs inspect, generate and render in one step.
 
@@ -20,7 +22,6 @@ You can run the stages one at a time, or run `generate` on its own, which perfor
 From the repository root:
 
 ```bash
-cd cli
 composer install
 ```
 
@@ -29,7 +30,7 @@ This installs the CLI and links it to the engine in the parent folder.
 Configure credentials in `cli/.env` (git-ignored), or export them in your shell:
 
 ```bash
-OPENAI_API_KEY=sk-...
+OPENAI_API_KEY=your-api-key
 TEACHCRAFT_MODEL=your-model-name
 ```
 
